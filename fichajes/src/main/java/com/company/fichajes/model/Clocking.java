@@ -1,0 +1,37 @@
+package com.company.fichajes.model;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Data // esto es lo que hace el guettter y el setter
+@Entity
+@Table(name="clocking")
+public class Clocking {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // Delega el autoincremento a la propia columna de la BD
+	private Long id;
+
+	@ManyToOne // Muchos fichajes a un empleado
+	@JoinColumn(name = "employee_id", nullable = false)
+	private Employees employee;
+
+	@Column(nullable = false)
+	private LocalDate date;
+	@Column(nullable = false)
+	private LocalTime time;
+
+	@Column(nullable = false)
+	private String type;
+
+}

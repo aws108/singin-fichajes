@@ -1,0 +1,13 @@
+package com.company.fichajes.model;
+
+import java.io.Serializable;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="employees")
+public class Employees implements Serializable{
+
+	private static final long serialVersionUID = -4310027227752446841L;
+}

@@ -1,0 +1,5 @@
+package com.company.fichajes.controller;
+
+public class EmployeesRestController {
+
+}

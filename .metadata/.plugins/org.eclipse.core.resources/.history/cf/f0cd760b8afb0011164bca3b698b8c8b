@@ -1,0 +1,19 @@
+package com.company.response;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class ResponseRest {
+
+	private ArrayList<HashMap<String, String>> metadata = new ArrayList<>(); // envoltorio o forma con la que se respondera con los datos
+
+	public ArrayList<HashMap<String, String>> getMetadata() {
+		return metadata;
+	}
+
+	public void setMetadata(ArrayList<HashMap<String, String>> metadata) {
+		this.metadata = metadata;
+	}
+	
+	
+}

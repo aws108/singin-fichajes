@@ -1,0 +1,10 @@
+package com.company.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class EmployeesResponseRest extends ResponseRest{
+	private EmployeesResponse employeesResponse = new EmployeesResponse();
+}

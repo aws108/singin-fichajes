@@ -1,0 +1,5 @@
+package com.company.fichajes.dao;
+
+public interface IClockingDao {
+
+}

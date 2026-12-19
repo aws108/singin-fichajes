@@ -1,0 +1,17 @@
+package com.company.fichajes.services;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.company.response.EmployeesResponseRest;
+
+@Service
+public class ClockingServicesImpl implements IEmployeesService{
+
+	@Override
+	public ResponseEntity<EmployeesResponseRest> search() { // viene de la interfaz
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

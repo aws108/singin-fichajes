@@ -1,0 +1,18 @@
+package com.company.fichajes.services;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.company.response.EmployeesResponseRest;
+import com.company.response.ScheduleResponseRest;
+
+@Service
+public class ScheduleServicesImpl implements IScheduleService{
+
+	@Override
+	public ResponseEntity<ScheduleResponseRest> search() { // viene de la interfaz
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

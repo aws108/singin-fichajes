@@ -1,0 +1,28 @@
+package com.company.fichajes.model;
+
+import java.io.Serializable;
+import java.util.Date;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="employees")
+public class Employees implements Serializable{
+
+	private static final long serialVersionUID = -4310027227752446841L;
+	
+	private Long id;
+	private String name;
+	private String surname;
+	private String password;
+	private String department;
+	private Date hireDate;
+	private Integer lunchDuration;
+	private String mail;
+	private String rol;
+	private String schedule;
+	private String active;
+	
+	// uso de lombok para evitar el código repetitivo de getters y setters
+}

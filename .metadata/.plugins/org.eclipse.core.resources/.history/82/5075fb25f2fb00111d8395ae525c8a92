@@ -1,0 +1,20 @@
+package com.company.fichajes.controller;
+
+public class EmployeesRestController { // Es el endpoint, la URL a la que el frontend llama
+
+}
+
+
+//Peticion del frontend (Angular)
+//   │
+//   ▼
+//Controller (endpoint)
+//   │ llama a
+//   ▼
+//Service (EmployeesServiceImpl)
+//   │ llama a
+//   ▼
+//DAO (IEmployeesDao)
+//   │ consulta
+//   ▼
+//Base de datos MySQL

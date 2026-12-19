@@ -1,0 +1,22 @@
+package com.company.fichajes.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.company.fichajes.dao.IEmployeesDao;
+import com.company.response.EmployeesResponseRest;
+
+@Service
+public class EmployeesServicesImpl implements IEmployeesService{
+	
+	@Autowired // inyecta el IEmployeesDao
+	private IEmployeesDao employeesDao; // asi se accede a la BD, y dentro de search se pueden llamar a metodos CRUD
+
+	@Override
+	public ResponseEntity<EmployeesResponseRest> search() { // viene de la interfaz IEmployeesService
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

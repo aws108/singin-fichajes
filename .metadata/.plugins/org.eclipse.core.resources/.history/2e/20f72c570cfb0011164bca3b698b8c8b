@@ -1,0 +1,5 @@
+package com.company.fichajes.model;
+
+public class Schedule {
+
+}

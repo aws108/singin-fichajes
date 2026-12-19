@@ -1,0 +1,8 @@
+package com.company.fichajes.services;
+import org.springframework.http.ResponseEntity;
+
+import com.company.response.ClockingResponseRest;
+
+public interface IClockingService { // Es la capa entre el controlador (el endpoint) y el DAO (la base de datos)
+	public ResponseEntity<ClockingResponseRest> search();
+}
