@@ -1,6 +1,14 @@
 darkestApplied=true
 eclipse.preferences.version=1
 enableddarkestdark=true
+themeIsDark.com.genuitec.eclipse.themes.dark=true
+themeIsDark.com.vogella.eclipse.themes.draculadark=true
+themeIsDark.com.vogella.eclipse.themes.githubdark=true
+themeIsDark.com.vogella.eclipse.themes.gruvboxdark=true
+themeIsDark.com.vogella.eclipse.themes.neondark=true
+themeIsDark.com.vogella.eclipse.themes.norddark=true
+themeIsDark.com.vogella.eclipse.themes.onelight=false
+themeIsDark.com.vogella.eclipse.themes.vscodedark=true
 themeIsDark.org.eclipse.e4.ui.css.theme.e4_dark=true
 themeIsDark.org.eclipse.e4.ui.css.theme.e4_default=false
-themeid=com.genuitec.eclipse.themes.dark
+themeid=com.vogella.eclipse.themes.gruvboxdark

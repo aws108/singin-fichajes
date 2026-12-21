@@ -1,0 +1,60 @@
+package com.company.fichajes.services;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.company.fichajes.dao.IScheduleDao;
+import com.company.fichajes.model.Schedule;
+import com.company.response.ScheduleResponseRest;
+
+@Service
+public class ScheduleServicesImpl implements IScheduleService{
+	@Autowired
+	private IScheduleDao scheduleDao;
+
+	@Override
+	@Transactional(readOnly =true)
+	public ResponseEntity<ScheduleResponseRest> search() { 
+		ScheduleResponseRest response = new ScheduleResponseRest();
+		try {
+			List<Schedule> schedule = (List<Schedule>) scheduleDao.findAll();
+			response.getScheduleResponse().setSchedule(schedule);
+			response.setMetadata("Respuesta ok", "200", "Respuesta exitosa");
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Respuesta fallida");
+			return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.OK);
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public ResponseEntity<ScheduleResponseRest> searchById(Long id) {
+		ScheduleResponseRest response = new ScheduleResponseRest();
+		List<Schedule> list = new ArrayList<>();
+
+		try {
+			Optional<Schedule> schedule = scheduleDao.findById(id); 
+			if(schedule.isPresent()) {
+				list.add(schedule.get());
+				response.getScheduleResponse().setSchedule(list);
+				response.setMetadata("Respuesta ok", "200", "Horario encontrado");
+			} else {
+				response.setMetadata("Respuesta fail", "500", "Horario no encontrado");
+				return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al consultar por id");
+			return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.OK);
+	}
+
+}

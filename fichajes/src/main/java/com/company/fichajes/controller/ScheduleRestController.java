@@ -3,6 +3,7 @@ package com.company.fichajes.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +21,12 @@ public class ScheduleRestController {
 	@GetMapping("/schedule") 
 	public ResponseEntity<ScheduleResponseRest> searchSchedule(){
 		ResponseEntity<ScheduleResponseRest> response = service.search();
+		return response;
+	}
+	
+	@GetMapping("/schedule/{id}") 
+	public ResponseEntity<ScheduleResponseRest> searchScheduleById(@PathVariable Long id){
+		ResponseEntity<ScheduleResponseRest> response = service.searchById(id);
 		return response;
 	}
 }

@@ -1,6 +1,8 @@
 package com.company.fichajes.services;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -32,5 +34,29 @@ public class EmployeesServicesImpl implements IEmployeesService{
 		}
 		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
 	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public ResponseEntity<EmployeesResponseRest> searchById(Long id) {
+		EmployeesResponseRest response = new EmployeesResponseRest();
+		List<Employees> list = new ArrayList<>();
+
+		try {
+			Optional<Employees> employees = employeesDao.findById(id); 
+			if(employees.isPresent()) {
+				list.add(employees.get());
+				response.getEmployeesResponse().setEmployees(list);
+				response.setMetadata("Respuesta ok", "200", "Empleado encontrado");
+			} else {
+				response.setMetadata("Respuesta fail", "404", "Empleado no encontrado");
+				return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.NOT_FOUND);
+			}
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al consultar por id");
+			return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
+	}
 
 }
+

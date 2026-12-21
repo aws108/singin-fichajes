@@ -1,6 +1,8 @@
 package com.company.fichajes.services;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -27,6 +29,29 @@ public class ScheduleServicesImpl implements IScheduleService{
 			response.setMetadata("Respuesta ok", "200", "Respuesta exitosa");
 		}catch(Exception e) {
 			response.setMetadata("Respuesta fail", "500", "Respuesta fallida");
+			return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.OK);
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public ResponseEntity<ScheduleResponseRest> searchById(Long id) {
+		ScheduleResponseRest response = new ScheduleResponseRest();
+		List<Schedule> list = new ArrayList<>();
+
+		try {
+			Optional<Schedule> schedule = scheduleDao.findById(id); 
+			if(schedule.isPresent()) {
+				list.add(schedule.get());
+				response.getScheduleResponse().setSchedule(list);
+				response.setMetadata("Respuesta ok", "200", "Horario encontrado");
+			} else {
+				response.setMetadata("Respuesta fail", "404", "Horario no encontrado");
+				return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.NOT_FOUND);
+			}
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al consultar por id");
 			return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 		return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.OK);

@@ -1,0 +1,7 @@
+package com.company.fichajes.services;
+import org.springframework.http.ResponseEntity;
+import com.company.response.ScheduleResponseRest;
+
+public interface IScheduleService { 
+	public ResponseEntity<ScheduleResponseRest> search();
+}

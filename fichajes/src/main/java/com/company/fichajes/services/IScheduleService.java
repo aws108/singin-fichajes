@@ -4,4 +4,5 @@ import com.company.response.ScheduleResponseRest;
 
 public interface IScheduleService { 
 	public ResponseEntity<ScheduleResponseRest> search();
+	public ResponseEntity<ScheduleResponseRest> searchById(Long id);
 }
