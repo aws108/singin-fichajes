@@ -11,7 +11,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.company.fichajes.dao.IScheduleDao;
+import com.company.fichajes.model.Clocking;
 import com.company.fichajes.model.Schedule;
+import com.company.response.ClockingResponseRest;
 import com.company.response.ScheduleResponseRest;
 
 @Service
@@ -52,6 +54,29 @@ public class ScheduleServicesImpl implements IScheduleService{
 			}
 		}catch(Exception e) {
 			response.setMetadata("Respuesta fail", "500", "Error al consultar por id");
+			return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.OK);
+	}
+	
+	@Override
+	@Transactional 
+	public ResponseEntity<ScheduleResponseRest> save(Schedule schedule) {
+		ScheduleResponseRest response = new ScheduleResponseRest();
+		List<Schedule> list = new ArrayList<>();
+
+		try {
+			Schedule scheduleSaved = scheduleDao.save(schedule); 
+			if(scheduleSaved !=null) { 
+				list.add(scheduleSaved);
+				response.getScheduleResponse().setSchedule(list);
+				response.setMetadata("Respuesta ok", "200", "Horario guardado");
+			}else {
+				response.setMetadata("Respuesta fail", "404", "Horario no guardado");
+				return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.BAD_REQUEST);
+			}
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al guardar el horario");
 			return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 		return new ResponseEntity<ScheduleResponseRest>(response, HttpStatus.OK);

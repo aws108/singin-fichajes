@@ -4,10 +4,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.company.fichajes.model.Clocking;
+import com.company.fichajes.model.Schedule;
 import com.company.fichajes.services.IScheduleService;
+import com.company.response.ClockingResponseRest;
 import com.company.response.ScheduleResponseRest;
 
 
@@ -27,6 +32,12 @@ public class ScheduleRestController {
 	@GetMapping("/schedule/{id}") 
 	public ResponseEntity<ScheduleResponseRest> searchScheduleById(@PathVariable Long id){
 		ResponseEntity<ScheduleResponseRest> response = service.searchById(id);
+		return response;
+	}
+	
+	@PostMapping("/schedule") // dominio/api/v1/schedule
+	public ResponseEntity<ScheduleResponseRest> save(@RequestBody Schedule schedule){
+		ResponseEntity<ScheduleResponseRest> response = service.save(schedule);
 		return response;
 	}
 }

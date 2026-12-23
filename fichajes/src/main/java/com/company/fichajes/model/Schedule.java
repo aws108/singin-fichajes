@@ -26,13 +26,13 @@ public class Schedule {
 
 	@Column(nullable = false)
 	private LocalTime startTime;
+	
 	@Column(nullable = false)
 	private LocalTime endTime;
 
 	@Column(nullable = false)
 	private Integer lunchDuration;
+	
 	@Column(nullable = false)
 	private String weekDays;
-	
-
 }

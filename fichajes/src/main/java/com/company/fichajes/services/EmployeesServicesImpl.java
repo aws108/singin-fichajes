@@ -58,5 +58,29 @@ public class EmployeesServicesImpl implements IEmployeesService{
 		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
 	}
 
+	@Override
+	@Transactional // Aquí no puedo haber readOnly porque hay modificaciones en la BD
+	public ResponseEntity<EmployeesResponseRest> save(Employees employees) {
+		EmployeesResponseRest response = new EmployeesResponseRest(); // se trae el cuerpo de la respuesta
+		List<Employees> list = new ArrayList<>();
+
+		try {
+			Employees employeeSaved = employeesDao.save(employees); // guarda el empleado en la BD y te devuelve el objeto guardado
+			if(employeeSaved !=null) { // Si hay empleado
+				list.add(employeeSaved); // añade el empleado en la lista
+				response.getEmployeesResponse().setEmployees(list); // trae la lista de empleados de dentro de respuesta y mete lista de empleados dentro
+				response.setMetadata("Respuesta ok", "200", "Empleado guardado");
+			}else {
+				response.setMetadata("Respuesta fail", "404", "Empleado no guardado");
+				return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.BAD_REQUEST);
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+			response.setMetadata("Respuesta fail", "500", "Error al guardar el empleado");
+			return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
+	}
+
 }
 

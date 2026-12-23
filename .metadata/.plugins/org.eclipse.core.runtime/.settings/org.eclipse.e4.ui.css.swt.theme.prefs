@@ -11,4 +11,4 @@ themeIsDark.com.vogella.eclipse.themes.onelight=false
 themeIsDark.com.vogella.eclipse.themes.vscodedark=true
 themeIsDark.org.eclipse.e4.ui.css.theme.e4_dark=true
 themeIsDark.org.eclipse.e4.ui.css.theme.e4_default=false
-themeid=com.vogella.eclipse.themes.gruvboxdark
+themeid=com.vogella.eclipse.themes.vscodedark

@@ -3,6 +3,8 @@ package com.company.fichajes.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -26,8 +28,10 @@ public class Clocking {
 	@JoinColumn(name = "employee_id", nullable = false)
 	private Employees employee;
 
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	@Column(nullable = false)
 	private LocalDate date;
+	
 	@Column(nullable = false)
 	private LocalTime time;
 

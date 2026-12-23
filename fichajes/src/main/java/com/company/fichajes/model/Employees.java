@@ -3,6 +3,8 @@ package com.company.fichajes.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,10 +30,14 @@ public class Employees implements Serializable{ // Representa una tabla en la BD
 
 	@Column(nullable = false)
 	private String password;
+	
 	@Column(nullable = false)
 	private String department;
+	
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	@Column(nullable = false)
 	private LocalDate hireDate;
+	
 	@Column(nullable = false)
 	private Integer lunchDuration;
 	@Column(unique = true, nullable = false)

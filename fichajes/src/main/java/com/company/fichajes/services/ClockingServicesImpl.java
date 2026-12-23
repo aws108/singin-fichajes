@@ -59,4 +59,27 @@ public class ClockingServicesImpl implements IClockingService{
 		return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.OK);
 	}
 
+	@Override
+	@Transactional 
+	public ResponseEntity<ClockingResponseRest> save(Clocking clock) {
+		ClockingResponseRest response = new ClockingResponseRest();
+		List<Clocking> list = new ArrayList<>();
+
+		try {
+			Clocking clockSaved = clockingDao.save(clock); 
+			if(clockSaved !=null) { 
+				list.add(clockSaved);
+				response.getClockingResponse().setClocking(list);
+				response.setMetadata("Respuesta ok", "200", "Fichaje guardado");
+			}else {
+				response.setMetadata("Respuesta fail", "404", "Fichaje no guardado");
+				return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.BAD_REQUEST);
+			}
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al guardar el fichaje");
+			return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.OK);
+	}
+
 }
