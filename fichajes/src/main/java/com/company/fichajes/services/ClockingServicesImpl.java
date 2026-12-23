@@ -49,7 +49,7 @@ public class ClockingServicesImpl implements IClockingService{
 				response.getClockingResponse().setClocking(list); // guarda la lista con los horarios
 				response.setMetadata("Respuesta ok", "200", "Fichaje encontrado");
 			} else {
-				response.setMetadata("Respuesta fail", "404", "Fichaje no encontrado");
+				response.setMetadata("Respuesta fail", "400", "Fichaje no encontrado");
 				return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.NOT_FOUND);
 			}
 		}catch(Exception e) {
@@ -77,6 +77,41 @@ public class ClockingServicesImpl implements IClockingService{
 			}
 		}catch(Exception e) {
 			response.setMetadata("Respuesta fail", "500", "Error al guardar el fichaje");
+			return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.OK);
+	}
+	
+	@Override
+	@Transactional
+	public ResponseEntity<ClockingResponseRest> update(Clocking clock, Long id) {
+		ClockingResponseRest response = new ClockingResponseRest();
+		List<Clocking> list = new ArrayList<>();
+		try {
+			Optional<Clocking> clockSearchById = clockingDao.findById(id); 
+			if(clockSearchById.isPresent()) {
+				clockSearchById.get().setEmployee(clock.getEmployee());
+				clockSearchById.get().setDate(clock.getDate());
+				clockSearchById.get().setTime(clock.getTime());
+				clockSearchById.get().setType(clock.getType());
+				
+				Clocking clockingToUpdate = clockingDao.save(clockSearchById.get());
+				if(clockingToUpdate!=null) {
+					list.add(clockingToUpdate); 
+					response.getClockingResponse().setClocking(list); 
+					response.setMetadata("Respuesta ok", "200", "Empleado actualizado");
+				}else {
+					response.setMetadata("Respuesta fail", "400", "Empleado no actualizado");
+					return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.BAD_REQUEST);
+				}
+			} else {
+				response.setMetadata("Respuesta fail", "404", "Empleado no encontrado");
+				return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.NOT_FOUND);
+			}
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+			response.setMetadata("Respuesta fail", "500", "Error al actualizar el empleado");
 			return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 		return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.OK);

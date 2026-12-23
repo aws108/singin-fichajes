@@ -5,15 +5,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.company.fichajes.model.Clocking;
-import com.company.fichajes.model.Employees;
 import com.company.fichajes.services.IClockingService;
 import com.company.response.ClockingResponseRest;
-import com.company.response.EmployeesResponseRest;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -37,6 +36,12 @@ public class ClockingRestController {
 	@PostMapping("/clocking") // dominio/api/v1/clocking
 	public ResponseEntity<ClockingResponseRest> save(@RequestBody Clocking clock){
 		ResponseEntity<ClockingResponseRest> response = service.save(clock);
+		return response;
+	}
+	
+	@PutMapping("/clocking/{id}")
+	public ResponseEntity<ClockingResponseRest> update(@RequestBody Clocking clock, @PathVariable Long id){
+		ResponseEntity<ClockingResponseRest> response = service.update(clock, id);
 		return response;
 	}
 }

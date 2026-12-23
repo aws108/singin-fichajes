@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,6 +36,12 @@ public class EmployeesRestController { // Es el endpoint, la URL a la que el fro
 	@PostMapping("/employees") // dominio/api/v1/employees
 	public ResponseEntity<EmployeesResponseRest> save(@RequestBody Employees employees){
 		ResponseEntity<EmployeesResponseRest> response = service.save(employees);
+		return response;
+	}
+	
+	@PutMapping("/employees/{id}")
+	public ResponseEntity<EmployeesResponseRest> update(@RequestBody Employees employees, @PathVariable Long id){
+		ResponseEntity<EmployeesResponseRest> response = service.update(employees, id);
 		return response;
 	}
 }

@@ -36,6 +36,6 @@ public class Clocking {
 	private LocalTime time;
 
 	@Column(nullable = false)
-	private String type;
+	private String type; // tipo de fichaje: entrada/salida
 
 }

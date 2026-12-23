@@ -71,12 +71,54 @@ public class EmployeesServicesImpl implements IEmployeesService{
 				response.getEmployeesResponse().setEmployees(list); // trae la lista de empleados de dentro de respuesta y mete lista de empleados dentro
 				response.setMetadata("Respuesta ok", "200", "Empleado guardado");
 			}else {
-				response.setMetadata("Respuesta fail", "404", "Empleado no guardado");
+				response.setMetadata("Respuesta fail", "400", "Empleado no guardado");
 				return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.BAD_REQUEST);
 			}
 		}catch(Exception e) {
 			e.printStackTrace();
 			response.setMetadata("Respuesta fail", "500", "Error al guardar el empleado");
+			return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
+	}
+
+	@Override
+	@Transactional
+	public ResponseEntity<EmployeesResponseRest> update(Employees employees, Long id) { // actualizas por id
+		EmployeesResponseRest response = new EmployeesResponseRest();
+		List<Employees> list = new ArrayList<>();
+		try {
+			Optional<Employees> employeeSearchById = employeesDao.findById(id); // puede que esté o puede que no, es optional
+			if(employeeSearchById.isPresent()) {
+				// actualizar registro: Si existe, machaca cada campo del empleado encontrado con los valores que vienen por parámetro
+				employeeSearchById.get().setName(employees.getName());
+				employeeSearchById.get().setSurname(employees.getSurname());
+				employeeSearchById.get().setPassword(employees.getPassword());
+				employeeSearchById.get().setDepartment(employees.getDepartment());
+				employeeSearchById.get().setHireDate(employees.getHireDate());
+				employeeSearchById.get().setLunchDuration(employees.getLunchDuration());
+				employeeSearchById.get().setMail(employees.getMail());
+				employeeSearchById.get().setRol(employees.getRol());
+				employeeSearchById.get().setSchedule(employees.getSchedule());
+				employeeSearchById.get().setActive(employees.getActive());
+				
+				Employees employeesToUpdate = employeesDao.save(employeeSearchById.get());
+				if(employeesToUpdate!=null) {
+					list.add(employeesToUpdate); 
+					response.getEmployeesResponse().setEmployees(list); 
+					response.setMetadata("Respuesta ok", "200", "Empleado actualizado");
+				}else {
+					response.setMetadata("Respuesta fail", "400", "Empleado no actualizado");
+					return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.BAD_REQUEST);
+				}
+			} else {
+				response.setMetadata("Respuesta fail", "404", "Empleado no encontrado");
+				return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.NOT_FOUND);
+			}
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+			response.setMetadata("Respuesta fail", "500", "Error al actualizar el empleado");
 			return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
