@@ -99,19 +99,39 @@ public class ClockingServicesImpl implements IClockingService{
 				if(clockingToUpdate!=null) {
 					list.add(clockingToUpdate); 
 					response.getClockingResponse().setClocking(list); 
-					response.setMetadata("Respuesta ok", "200", "Empleado actualizado");
+					response.setMetadata("Respuesta ok", "200", "Fichaje actualizado");
 				}else {
-					response.setMetadata("Respuesta fail", "400", "Empleado no actualizado");
+					response.setMetadata("Respuesta fail", "400", "Fichaje no actualizado");
 					return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.BAD_REQUEST);
 				}
 			} else {
-				response.setMetadata("Respuesta fail", "404", "Empleado no encontrado");
+				response.setMetadata("Respuesta fail", "404", "Fichaje no encontrado");
 				return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.NOT_FOUND);
 			}
 			
 		}catch(Exception e) {
 			e.printStackTrace();
-			response.setMetadata("Respuesta fail", "500", "Error al actualizar el empleado");
+			response.setMetadata("Respuesta fail", "500", "Error al actualizar el fichaje");
+			return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.OK);
+	}
+	
+	@Override
+	@Transactional
+	public ResponseEntity<ClockingResponseRest> deleteById(Long id) {
+		ClockingResponseRest response = new ClockingResponseRest(); 
+		try {
+			Optional<Clocking> clocking = clockingDao.findById(id);
+			if(clocking.isPresent()) {
+				clockingDao.deleteById(id);
+	            response.setMetadata("Respuesta ok", "200", "Empleado eliminado");
+	        } else {
+	            response.setMetadata("Respuesta fail", "404", "Empleado no encontrado");
+	            return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.NOT_FOUND);
+	        }
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al eliminar");
 			return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 		return new ResponseEntity<ClockingResponseRest>(response, HttpStatus.OK);

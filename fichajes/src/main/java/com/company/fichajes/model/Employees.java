@@ -2,14 +2,17 @@ package com.company.fichajes.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
 
@@ -18,7 +21,7 @@ import lombok.Data;
 @Table(name="employees")
 public class Employees implements Serializable{ // Representa una tabla en la BD
 
-	private static final long serialVersionUID = -4310027227752446841L;
+	private static final long serialVersionUID = 1L;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // Delega el autoincremento a la propia columna de la BD
@@ -44,8 +47,11 @@ public class Employees implements Serializable{ // Representa una tabla en la BD
 	private String mail;
 	@Column(nullable = false)
 	private String rol;
-	@Column(nullable = false)
-	private String schedule;
+
+	@OneToMany(mappedBy = "employee")
+	@JsonManagedReference // usar para el serializado entre padres e hijos siempre que haya un manyToOne o cualquier otro parecido
+	private List<Schedule> schedules; // un empleado tiene muchos horarios
+	
 	@Column(nullable = false)
 	private String active;
 	

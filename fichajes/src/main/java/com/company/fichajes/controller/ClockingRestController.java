@@ -2,6 +2,7 @@ package com.company.fichajes.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.company.fichajes.model.Clocking;
 import com.company.fichajes.services.IClockingService;
 import com.company.response.ClockingResponseRest;
+import com.company.response.EmployeesResponseRest;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -42,6 +44,12 @@ public class ClockingRestController {
 	@PutMapping("/clocking/{id}")
 	public ResponseEntity<ClockingResponseRest> update(@RequestBody Clocking clock, @PathVariable Long id){
 		ResponseEntity<ClockingResponseRest> response = service.update(clock, id);
+		return response;
+	}
+	
+	@DeleteMapping("/clocking/{id}")
+	public ResponseEntity<ClockingResponseRest> deleteById(@PathVariable Long id){
+		ResponseEntity<ClockingResponseRest> response = service.deleteById(id);
 		return response;
 	}
 }

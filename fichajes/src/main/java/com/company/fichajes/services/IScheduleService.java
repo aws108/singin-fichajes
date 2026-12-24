@@ -8,4 +8,5 @@ public interface IScheduleService {
 	public ResponseEntity<ScheduleResponseRest> searchById(Long id);
 	public ResponseEntity<ScheduleResponseRest> save(Schedule schedule);
 	public ResponseEntity<ScheduleResponseRest> update(Schedule schedule, Long id);
+	public ResponseEntity<ScheduleResponseRest> deleteById(Long id);
 }

@@ -10,4 +10,5 @@ public interface IEmployeesService { // Es la capa entre el controlador (el endp
 	public ResponseEntity<EmployeesResponseRest> searchById(Long id);
 	public ResponseEntity<EmployeesResponseRest> save(Employees employees); // le estas pasando el modelo
 	public ResponseEntity<EmployeesResponseRest> update(Employees employees, Long id);
+	public ResponseEntity<EmployeesResponseRest> deleteById(Long id);
 }

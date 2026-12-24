@@ -20,7 +20,7 @@
 /*
 * Use a darker background for the tables in the Git history page. The default dark theme assigns
 * a slightly lighter background otherwise; we want the default background color as is used for
-* other views (#262626; decimal 38,38,38).
+* other views (#272c30; decimal 39,44,48).
 */
 .MPart Table.org-eclipse-egit-ui-GitHistoryPage {
 background-color: inherit;
@@ -39,7 +39,7 @@ background-color: inherit;
 
 /* If staging view becomes active highlight the trees with a lighter color */
 #org-eclipse-egit-ui-StagingView.active Composite Section Composite Tree {
-background-color: #2e2e2e;
+background-color: #30363b;
 }
 
 

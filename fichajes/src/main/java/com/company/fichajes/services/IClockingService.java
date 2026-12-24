@@ -10,4 +10,5 @@ public interface IClockingService {
 	public ResponseEntity<ClockingResponseRest> searchById(Long id);
 	public ResponseEntity<ClockingResponseRest> save(Clocking clock);
 	public ResponseEntity<ClockingResponseRest> update(Clocking clock, Long id);
+	public ResponseEntity<ClockingResponseRest> deleteById(Long id);
 }

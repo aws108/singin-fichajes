@@ -99,7 +99,6 @@ public class EmployeesServicesImpl implements IEmployeesService{
 				employeeSearchById.get().setLunchDuration(employees.getLunchDuration());
 				employeeSearchById.get().setMail(employees.getMail());
 				employeeSearchById.get().setRol(employees.getRol());
-				employeeSearchById.get().setSchedule(employees.getSchedule());
 				employeeSearchById.get().setActive(employees.getActive());
 				
 				Employees employeesToUpdate = employeesDao.save(employeeSearchById.get());
@@ -119,6 +118,26 @@ public class EmployeesServicesImpl implements IEmployeesService{
 		}catch(Exception e) {
 			e.printStackTrace();
 			response.setMetadata("Respuesta fail", "500", "Error al actualizar el empleado");
+			return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);
+	}
+
+	@Override
+	@Transactional
+	public ResponseEntity<EmployeesResponseRest> deleteById(Long id) {
+		EmployeesResponseRest response = new EmployeesResponseRest(); 
+		try {
+			Optional<Employees> employee = employeesDao.findById(id); // optional porque no sabemos si el empleado seleccionado lo teemos
+			if(employee.isPresent()) { // si existe
+	            employeesDao.deleteById(id); // lo eliminamos
+	            response.setMetadata("Respuesta ok", "200", "Empleado eliminado");
+	        } else {
+	            response.setMetadata("Respuesta fail", "404", "Empleado no encontrado");
+	            return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.NOT_FOUND);
+	        }
+		}catch(Exception e) {
+			response.setMetadata("Respuesta fail", "500", "Error al eliminar");
 			return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 		return new ResponseEntity<EmployeesResponseRest>(response, HttpStatus.OK);

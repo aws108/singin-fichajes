@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
 	<list key="installedFeatures">
+		<item value="com.vogella.eclipse.themes.feature:3.1.0.202611261429"/>
+		<item value="com.vogella.eclipse.themes.icons.feature:2.2.0.202611181908"/>
 		<item value="org.eclipse.buildship:3.1.12.v20260915-0911"/>
 		<item value="org.eclipse.egit.gitflow.feature:8.0.0.202612020050-r"/>
 		<item value="org.eclipse.egit:8.0.0.202612020050-r"/>

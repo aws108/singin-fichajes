@@ -1,0 +1,17 @@
+# Aqu� se ponen propiedades para conectar a mySQL
+
+spring.application.name=fichajes
+
+
+spring.datasource.url=jdbc:mysql://localhost:3306/fichajes?allowPublicKeyRetrieval=true&useSSL=false&useLegacyDatetimeCode=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=Brillante69!
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+logging.level.org.hibernate.SQL=debug
+
+#Hibernate es la herramienta que hace de puente entre tu codigo Java y la base de datos. 
+#En vez de escribir SQL a mano para todo, te creas una clase Java normal (una entidad) y Hibernate 
+# se encarga de traducirla a tabla en MySQL.
+
+#Spring Boot usa Hibernate por debajo a traves de JPA

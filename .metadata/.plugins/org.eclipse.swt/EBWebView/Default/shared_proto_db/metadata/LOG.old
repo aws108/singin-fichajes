@@ -1,5 +1,5 @@
-2026/12/23-23:08:59.487 b1e0 Recovering log #117
-2026/12/23-23:08:59.487 b1e0 Level-0 table #120: started
-2026/12/23-23:08:59.489 b1e0 Level-0 table #120: 124 bytes OK
-2026/12/23-23:08:59.494 b1e0 Delete type=0 #117
-2026/12/23-23:08:59.494 b1e0 Delete type=3 #115
+2026/12/24-17:13:03.552 ae0c Recovering log #124
+2026/12/24-17:13:03.553 ae0c Level-0 table #126: started
+2026/12/24-17:13:03.554 ae0c Level-0 table #126: 124 bytes OK
+2026/12/24-17:13:03.560 ae0c Delete type=0 #124
+2026/12/24-17:13:03.560 ae0c Delete type=3 #122

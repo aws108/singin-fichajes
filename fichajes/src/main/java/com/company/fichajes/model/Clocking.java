@@ -18,7 +18,7 @@ import lombok.Data;
 @Data // esto es lo que hace el guettter y el setter
 @Entity
 @Table(name="clocking")
-public class Clocking {
+public class Clocking { // fichajes
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // Delega el autoincremento a la propia columna de la BD
