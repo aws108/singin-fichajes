@@ -14,6 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 
 @Data // esto es lo que hace el guettter y el setter
@@ -27,31 +28,42 @@ public class Employees implements Serializable{ // Representa una tabla en la BD
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // Delega el autoincremento a la propia columna de la BD
 	private Long id;
 
+	@NotEmpty // Bean Validation: Valida el dato antes de que llegue a la base de datos. Comprueba que no sea null ni vacío
 	@Column(nullable = false)
 	private String name;
 	private String surname;
 
+	@NotEmpty
 	@Column(nullable = false)
 	private String password;
 	
+	@NotEmpty
 	@Column(nullable = false)
 	private String department;
 	
+	@NotEmpty
 	@JsonFormat(pattern = "dd/MM/yyyy")
 	@Column(nullable = false)
 	private LocalDate hireDate;
 	
+	@NotEmpty
 	@Column(nullable = false)
 	private Integer lunchDuration;
+	
+	@NotEmpty
 	@Column(unique = true, nullable = false)
 	private String mail;
+	
+	@NotEmpty
 	@Column(nullable = false)
 	private String rol;
 
+	@NotEmpty
 	@OneToMany(mappedBy = "employee")
 	@JsonManagedReference // usar para el serializado entre padres e hijos siempre que haya un manyToOne o cualquier otro parecido
 	private List<Schedule> schedules; // un empleado tiene muchos horarios
 	
+	@NotEmpty
 	@Column(nullable = false)
 	private String active;
 	
