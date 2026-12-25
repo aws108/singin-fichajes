@@ -2,6 +2,7 @@ package com.company.fichajes.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +16,7 @@ import com.company.fichajes.model.Employees;
 import com.company.fichajes.services.IEmployeesService;
 import com.company.response.EmployeesResponseRest;
 
+@CrossOrigin(origins = {"http://localhost:4200"}) // CORS, permitir que las peticiones que vengan de ahí pueda consumir el servicio
 @RestController
 @RequestMapping("/api/v1")
 public class EmployeesRestController { // Es el endpoint, la URL a la que el frontend llama

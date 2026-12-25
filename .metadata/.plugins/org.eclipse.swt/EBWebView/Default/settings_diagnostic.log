@@ -2193,3 +2193,11 @@
 {"logTime": "1224/162530", "level": "INFO", "message": "PrefStore write completed: store=4, success=true"}
 {"logTime": "1224/162627", "level": "INFO", "message": "Preference changed: name=sessions.event_log, new_value=[object], source=unknown"}
 {"logTime": "1224/162637", "level": "INFO", "message": "PrefStore write completed: store=4, success=true"}
+{"logTime": "1224/233558", "level": "INFO", "message": "Preference changed: name=bookmark.storage_computation_last_update, new_value=\"13442628958788258\", source=unknown"}
+{"logTime": "1224/233558", "level": "INFO", "message": "Preference changed: name=muid.last_sync, new_value=\"13442628958788438\", source=unknown"}
+{"logTime": "1224/233558", "level": "INFO", "message": "Preference changed: name=account_tracker_service_last_update, new_value=\"13442628958788965\", source=unknown"}
+{"logTime": "1224/233558", "level": "INFO", "message": "Preference changed: name=gaia_cookie.periodic_report_time_2, new_value=\"13442628958789920\", source=unknown"}
+{"logTime": "1224/233558", "level": "INFO", "message": "Preference changed: name=commerce_daily_metrics_last_update_time, new_value=\"13442628958791367\", source=unknown"}
+{"logTime": "1224/233608", "level": "INFO", "message": "PrefStore write completed: store=4, success=true"}
+{"logTime": "1225/095735", "level": "INFO", "message": "Preference changed: name=sessions.session_data_status, new_value=2, source=unknown"}
+{"logTime": "1225/095735", "level": "INFO", "message": "Preference changed: name=sessions.session_data_status, new_value=3, source=unknown"}
